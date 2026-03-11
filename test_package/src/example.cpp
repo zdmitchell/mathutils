@@ -1,12 +1,6 @@
 #include "mathutils.h"
+#include <iostream>
 #include <string>
 #include <vector>
 
-int main() {
-  mathutils();
-
-  std::vector<std::string> vec;
-  vec.push_back("test_package");
-
-  mathutils_print_vector(vec);
-}
+int main() { std::cout << vector_magnitude(3, 4) << std::endl; }

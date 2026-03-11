@@ -9,6 +9,4 @@
 #define MATHUTILS_EXPORT
 #endif
 
-MATHUTILS_EXPORT void mathutils();
-MATHUTILS_EXPORT void
-mathutils_print_vector(const std::vector<std::string> &strings);
+MATHUTILS_EXPORT double vector_magnitude(double x, double y);
