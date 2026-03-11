@@ -1,4 +1,14 @@
-test-job:
+image: conanio/gcc13-ubuntu16.04
+
+stages:
+  - build
+
+build:
+  stage: build
+  before_script:
+    - sudo pip install --upgrade conan
+    # Generate default profile
+    - conan profile detect --force
+
   script:
-    - echo "This is my first job!"
-    - date
+    - conan build . --build=missing
