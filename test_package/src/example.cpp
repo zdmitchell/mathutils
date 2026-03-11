@@ -1,12 +1,12 @@
 #include "mathutils.h"
-#include <vector>
 #include <string>
+#include <vector>
 
 int main() {
-    mathutils();
+  mathutils();
 
-    std::vector<std::string> vec;
-    vec.push_back("test_package");
+  std::vector<std::string> vec;
+  vec.push_back("test_package");
 
-    mathutils_print_vector(vec);
+  mathutils_print_vector(vec);
 }
