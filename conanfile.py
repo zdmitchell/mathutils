@@ -35,6 +35,7 @@ class mathutilsRecipe(ConanFile):
 
     def requirements(self):
         self.requires("eigen/5.0.1")
+        self.requires("gtest/1.17.0")
 
     def generate(self):
         deps = CMakeDeps(self)
@@ -46,6 +47,7 @@ class mathutilsRecipe(ConanFile):
         cmake = CMake(self)
         cmake.configure()
         cmake.build()
+        cmake.test()
 
     def package(self):
         cmake = CMake(self)
