@@ -32,7 +32,10 @@ class mathutilsRecipe(ConanFile):
 
     def layout(self):
         cmake_layout(self)
-    
+
+    def requirements(self):
+        self.requires("eigen/5.0.1")
+
     def generate(self):
         deps = CMakeDeps(self)
         deps.generate()
