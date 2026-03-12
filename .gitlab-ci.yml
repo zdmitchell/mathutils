@@ -1,14 +1,34 @@
 image: conanio/gcc13-ubuntu16.04
 
-stages:
-  - build
-
-build:
-  stage: build
+.conan-setup:
   before_script:
     - sudo pip install --upgrade conan
     # Generate default profile
     - conan profile detect --force
 
+stages:
+  - build
+  - deploy
+
+build:
+  extends:
+    - .conan-setup
+  stage: build
   script:
     - conan build . --build=missing
+
+create_package:
+  extends:
+    - .conan-setup
+  stage: deploy
+  rules:
+    - changes: # Only run if the recipe or source files change since Gitlab fails when we try to add the same package twice
+        - conanfile.py
+        - src/**/*
+        - include/**/*
+        - CMakeLists.txt
+        - test/**/*
+  script:
+    - conan remote add gitlab ${CI_API_V4_URL}/projects/$CI_PROJECT_ID/packages/conan
+    - conan create . --build=missing --channel=stable --user=zdmitchell-group
+    - CONAN_LOGIN_USERNAME=ci_user CONAN_PASSWORD=${CI_JOB_TOKEN} conan upload "mathutils/1.0@zdmitchell-group/stable" --remote=gitlab
