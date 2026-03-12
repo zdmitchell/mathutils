@@ -1,8 +1,5 @@
 #pragma once
 
-#include <string>
-#include <vector>
-
 #ifdef _WIN32
 #define MATHUTILS_EXPORT __declspec(dllexport)
 #else
