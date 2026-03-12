@@ -23,11 +23,13 @@ create_package:
   stage: deploy
   rules:
     - changes: # Only run if the recipe or source files change since Gitlab fails when we try to add the same package twice
-        - conanfile.py
-        - src/**/*
-        - include/**/*
-        - CMakeLists.txt
-        - test/**/*
+        paths:
+          - conanfile.py
+          - src/**/*
+          - include/**/*
+          - CMakeLists.txt
+          - test/**/*
+        compare_to: ${CI_COMMIT_BEFORE_SHA}
   script:
     - conan remote add gitlab ${CI_API_V4_URL}/projects/$CI_PROJECT_ID/packages/conan
     - conan create . --build=missing --channel=stable --user=zdmitchell-group
