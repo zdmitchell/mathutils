@@ -22,7 +22,8 @@ create_package:
     - .conan-setup
   stage: deploy
   rules:
-    - changes: # Only run if the recipe or source files change since Gitlab fails when we try to add the same package twice
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes: # Only run if the recipe or source files change since Gitlab fails when we try to add the same package twice
         paths:
           - conanfile.py
           - src/**/*
