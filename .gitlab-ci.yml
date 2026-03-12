@@ -1,10 +1,10 @@
-image: conanio/gcc13-ubuntu16.04
+default:
+  image: conanio/gcc13-ubuntu16.04
 
 .conan-setup:
   before_script:
     - sudo pip install --upgrade conan
-    # Generate default profile
-    - conan profile detect --force
+    - conan profile detect --force # Generate default profile
 
 stages:
   - build
@@ -15,7 +15,7 @@ build:
     - .conan-setup
   stage: build
   script:
-    - conan build . --build=missing
+    - conan build . --build=missing # unit tests are run as part of our build
 
 create_package:
   extends:
@@ -24,13 +24,11 @@ create_package:
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       changes: # Only run if the recipe or source files change since Gitlab fails when we try to add the same package twice
-        paths:
-          - conanfile.py
-          - src/**/*
-          - include/**/*
-          - CMakeLists.txt
-          - test/**/*
-        compare_to: ${CI_COMMIT_BEFORE_SHA}
+        - conanfile.py
+        - src/**/*
+        - include/**/*
+        - CMakeLists.txt
+        - test/**/*
   script:
     - conan remote add gitlab ${CI_API_V4_URL}/projects/$CI_PROJECT_ID/packages/conan
     - conan create . --build=missing --channel=stable --user=zdmitchell-group
