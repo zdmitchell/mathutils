@@ -7,9 +7,9 @@ add_subdirectory(test)
 
 find_package(Eigen3 REQUIRED)
 
-add_library(mathutils src/mathutils.cpp)
-target_include_directories(mathutils PUBLIC include)
-target_link_libraries(mathutils Eigen3::Eigen)
+add_library(${PROJECT_NAME} src/mathutils.cpp)
+target_include_directories(${PROJECT_NAME} PUBLIC include)
+target_link_libraries(${PROJECT_NAME} Eigen3::Eigen)
 
-set_target_properties(mathutils PROPERTIES PUBLIC_HEADER "include/mathutils.h")
-install(TARGETS mathutils)
+set_target_properties(${PROJECT_NAME} PROPERTIES PUBLIC_HEADER "include/mathutils.h")
+install(TARGETS ${PROJECT_NAME})
