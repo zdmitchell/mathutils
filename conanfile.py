@@ -8,11 +8,7 @@ class mathutilsRecipe(ConanFile):
     package_type = "library"
 
     # Optional metadata
-    license = "<Put the package license here>"
-    author = "<Put your name here> <And your email here>"
-    url = "<Package recipe repository url here, for issues about the package>"
-    description = "<Description of mathutils package here>"
-    topics = ("<Put some tag here>", "<here>", "<and here>")
+    description = "An example library to demonstrate Conan, CMake, gtest, and GitLab CI"
 
     # Binary configuration
     settings = "os", "compiler", "build_type", "arch"
